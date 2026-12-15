@@ -1,7 +1,7 @@
 name: pr
 
 # Caller of asdlc-pr-guards.yml and of the required-check action (spl-asdlc's
-# docs/setup/examples/pr.yml), at the method's latest main, with this
+# docs/setup/examples/pr.yml), pinned at the exact release Dependabot moves, with this
 # project's CI: rustfmt, clippy and the tests. The ruleset requires one
 # context, `required-check`; the title check lives in pr-title.yml.
 #
@@ -30,7 +30,7 @@ jobs:
     if: github.event.pull_request.draft == false
     permissions:
       contents: read
-    uses: Martin-Rancourt/spl-asdlc/.github/workflows/asdlc-pr-guards.yml@main
+    uses: Martin-Rancourt/spl-asdlc/.github/workflows/asdlc-pr-guards.yml@v2.2.0
     with:
       base-sha: ${{ github.event.pull_request.base.sha }}
       head-sha: ${{ github.event.pull_request.head.sha }}
@@ -105,7 +105,7 @@ jobs:
     timeout-minutes: 5
     permissions: {}
     steps:
-      - uses: Martin-Rancourt/spl-asdlc/actions/required-check@main
+      - uses: Martin-Rancourt/spl-asdlc/actions/required-check@v2.2.0
         with:
           needs: ${{ toJSON(needs) }}
           may-skip: fmt,clippy,test

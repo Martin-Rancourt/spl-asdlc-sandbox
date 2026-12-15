@@ -1,7 +1,7 @@
 name: release-publish
 
 # Caller of asdlc-release-publish.yml (spl-asdlc's
-# docs/setup/examples/release-publish.yml), at the method's latest main,
+# docs/setup/examples/release-publish.yml), pinned at the exact release Dependabot moves,
 # called twice with the project's publication between the calls:
 #
 #   verify -> publish (prints the version) -> close
@@ -51,7 +51,7 @@ jobs:
     permissions:
       contents: read
       actions: read
-    uses: Martin-Rancourt/spl-asdlc/.github/workflows/asdlc-release-publish.yml@main
+    uses: Martin-Rancourt/spl-asdlc/.github/workflows/asdlc-release-publish.yml@v2.2.0
     with:
       stage: verify
       release-tag: ${{ github.event.release.tag_name || inputs.release-tag }}
@@ -88,7 +88,7 @@ jobs:
     permissions:
       contents: read
       actions: read
-    uses: Martin-Rancourt/spl-asdlc/.github/workflows/asdlc-release-publish.yml@main
+    uses: Martin-Rancourt/spl-asdlc/.github/workflows/asdlc-release-publish.yml@v2.2.0
     with:
       stage: close
       release-tag: ${{ github.event.release.tag_name || inputs.release-tag }}

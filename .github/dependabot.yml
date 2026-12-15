@@ -1,0 +1,10 @@
+# Dependabot moves the exact spl-asdlc release the workflow callers pin
+# (spl-asdlc docs/setup/repository.md, "The workflows' tag"). The bridge
+# completes each such PR with the process page of the new version and the
+# `spl-asdlc-version` input, and opens its ticket (review.ticketless_authors).
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: daily

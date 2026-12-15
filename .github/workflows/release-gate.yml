@@ -1,8 +1,8 @@
 name: release-gate
 
 # Caller of asdlc-release-gate.yml (spl-asdlc's
-# docs/setup/examples/release-gate.yml; `[release] gate_workflow`), at the
-# method's latest main. The push of an RC tag `v<X.Y.Z>-rc.<N>` is the
+# docs/setup/examples/release-gate.yml; `[release] gate_workflow`), at the exact
+# release Dependabot moves. The push of an RC tag `v<X.Y.Z>-rc.<N>` is the
 # trigger; the bridge reads this workflow's run on the tag, and only its
 # conclusion `success` is green. A dispatch is for diagnostics only: it
 # certifies nothing. release-gate-auto-rerun.yml reruns a red run once when
@@ -54,7 +54,7 @@ jobs:
     permissions:
       contents: read
       statuses: write
-    uses: Martin-Rancourt/spl-asdlc/.github/workflows/asdlc-release-gate.yml@main
+    uses: Martin-Rancourt/spl-asdlc/.github/workflows/asdlc-release-gate.yml@v2.2.0
     with:
       candidate-tag: v{version}-rc.{rc}
       release-tag: v{version}

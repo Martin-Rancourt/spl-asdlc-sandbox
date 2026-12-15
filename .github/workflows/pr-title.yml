@@ -1,7 +1,7 @@
 name: pr-title
 
 # Caller of asdlc-pr-title.yml (spl-asdlc's docs/setup/examples/pr-title.yml),
-# at the method's latest main: the sandbox runs staging. A workflow of its
+# pinned at the exact release Dependabot moves: the sandbox runs staging. A workflow of its
 # own, never a job of pr.yml: it re-runs on `edited`, and an edit in pr.yml's
 # concurrency group would cancel the test run. No `if:` anywhere: a skipped
 # title check would read green.
@@ -20,7 +20,7 @@ permissions: {}
 jobs:
   title:
     permissions: {}
-    uses: Martin-Rancourt/spl-asdlc/.github/workflows/asdlc-pr-title.yml@main
+    uses: Martin-Rancourt/spl-asdlc/.github/workflows/asdlc-pr-title.yml@v2.2.0
     with:
       title: ${{ github.event.pull_request.title }}
       head-ref: ${{ github.event.pull_request.head.ref }}
