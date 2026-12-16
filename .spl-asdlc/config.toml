@@ -35,6 +35,9 @@ require_up_to_date = false
 # guard) with no round and no approval.
 angles = []
 
+# Dependabot moves the method's exact pin: the bridge opens its PR's ticket (spec 04 §9).
+ticketless_authors = ["dependabot"]
+
 # The release cycle with its gate (spec 05), which every project has. Merged
 # tickets wait To Deploy for a release; with `angles = []` the release has no
 # QA angle and its GO rests on the gate. The callers in .github/workflows/
