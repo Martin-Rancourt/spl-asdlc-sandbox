@@ -30,7 +30,7 @@ jobs:
     if: github.event.pull_request.draft == false
     permissions:
       contents: read
-    uses: Martin-Rancourt/spl-asdlc/.github/workflows/asdlc-pr-guards.yml@v2.2.0
+    uses: Martin-Rancourt/spl-asdlc/.github/workflows/asdlc-pr-guards.yml@v2.3.0
     with:
       base-sha: ${{ github.event.pull_request.base.sha }}
       head-sha: ${{ github.event.pull_request.head.sha }}
@@ -105,7 +105,7 @@ jobs:
     timeout-minutes: 5
     permissions: {}
     steps:
-      - uses: Martin-Rancourt/spl-asdlc/actions/required-check@v2.2.0
+      - uses: Martin-Rancourt/spl-asdlc/actions/required-check@v2.3.0
         with:
           needs: ${{ toJSON(needs) }}
           may-skip: fmt,clippy,test

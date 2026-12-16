@@ -20,7 +20,7 @@ permissions: {}
 jobs:
   title:
     permissions: {}
-    uses: Martin-Rancourt/spl-asdlc/.github/workflows/asdlc-pr-title.yml@v2.2.0
+    uses: Martin-Rancourt/spl-asdlc/.github/workflows/asdlc-pr-title.yml@v2.3.0
     with:
       title: ${{ github.event.pull_request.title }}
       head-ref: ${{ github.event.pull_request.head.ref }}
